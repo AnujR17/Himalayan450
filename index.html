@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Royal Enfield Himalayan 450 - Tripper Dash Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Himalayan 450 Tripper Dash Circular Display -->
+      <div class="tripper-container">
+        <div class="tripper-dash" id="tripperDash">
+          <svg class="display-border" viewBox="0 0 400 400">
+            <defs>
+              <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#2a2a2a;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#1a1a1a;stop-opacity:1" />
+              </linearGradient>
+              <filter id="glow">
+                <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                <feMerge>
+                  <feMergeNode in="coloredBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <circle cx="200" cy="200" r="195" fill="url(#borderGrad)" stroke="#333" stroke-width="2"/>
+            <circle cx="200" cy="200" r="185" fill="#000" stroke="#1a1a1a" stroke-width="1"/>
+          </svg>
+
+          <!-- Main Display Content -->
+          <div class="display-content" id="displayContent">
+            <!-- Analog Display Mode -->
+            <div class="analog-display" id="analogDisplay">
+            <!-- Status Bar (Connection, Time, Temperature) -->
+            <div class="dial-layer">
+              <svg id="rpmGaugeSvg" class="rpm-gauge" viewBox="0 0 368 200" preserveAspectRatio="xMidYMid meet">
+                <!-- Frame 7 gauge arcs and tick marks (9 ticks, last 2 red) -->
+                <g clip-path="url(#clip0_540_1788)">
+                  <path d="M-0.0110329 186.221C0.425629 167.668 3.66654 149.288 9.60171 131.705L14.8318 133.47C9.07468 150.526 5.93099 168.355 5.50743 186.351L-0.0110329 186.221Z" fill="#D9D9D9"/>
+                  <path d="M12.5495 123.837C19.3261 106.56 28.6798 90.4004 40.2928 75.9079L44.6039 79.349C33.3392 93.4068 24.2662 109.081 17.6928 125.841L12.5495 123.837Z" fill="#D9D9D9"/>
+                  <path d="M45.7603 69.4879C58.0467 55.5772 72.3732 43.5974 88.2535 33.955L91.1288 38.6599C75.7249 48.013 61.8282 59.6334 49.9104 73.1268L45.7603 69.4879Z" fill="#D9D9D9"/>
+                  <path d="M95.6289 29.7276C111.93 20.8545 129.487 14.4939 147.705 10.8617L148.797 16.2672C131.126 19.7904 114.095 25.9602 98.2832 34.5671L95.6289 29.7276Z" fill="#D9D9D9"/>
+                  <path d="M156.147 9.36281C174.496 6.58258 193.163 6.59359 211.516 9.39548L210.689 14.851C192.887 12.1332 174.779 12.1225 156.98 14.8193L156.147 9.36281Z" fill="#D9D9D9"/>
+                  <path d="M220.007 10.8594C238.204 14.4996 255.742 20.8712 272.026 29.758L269.376 34.6026C253.58 25.9824 236.568 19.8019 218.917 16.271L220.007 10.8594Z" fill="#D9D9D9"/>
+                  <path d="M279.497 34.0383C295.36 43.667 309.667 55.6358 321.933 69.5385L317.781 73.1835C305.883 59.6979 292.005 48.0881 276.617 38.7482L279.497 34.0383Z" fill="#D9D9D9"/>
+                  <path d="M327.434 76.0924C339.05 90.5632 348.404 106.7 355.177 123.956L350.027 125.961C343.457 109.222 334.384 93.5693 323.116 79.5326L327.434 76.0924Z" fill="#FF3535"/>
+                  <path d="M358.043 131.939C363.998 149.515 367.258 167.884 367.712 186.423L362.19 186.548C361.75 168.565 358.587 150.747 352.81 133.699L358.043 131.939Z" fill="#FF3535"/>
+                  <!-- Tick numbers -->
+                  <path d="M9.42421 191.2L10.6364 184.251L12.7795 182.433H18.4077L20.1179 184.511L18.9056 191.438L16.8059 193.213H11.091L9.42421 191.2ZM16.1564 191.784L17.4336 190.723L18.451 184.922L17.5635 183.861H13.4073L12.1301 184.922L11.1127 190.723L12.0002 191.784H16.1564Z" fill="white"/>
+                  <path d="M27.2738 130.179L23.5722 131.932L23.8319 130.417L27.7067 128.491H29.222L26.5378 143.644H24.8926L27.2738 130.179Z" fill="white"/>
+                  <path d="M46.1326 97.6388L55.4192 89.8026L55.7439 87.9193L54.8348 86.8586H50.6569L49.4014 87.9193L49.1849 89.0666H47.5397L47.8644 87.2699L50.0941 85.3866H55.7006L57.4541 87.4864L56.9562 90.3438L47.6912 98.1151L47.5181 99.0676H55.5058L55.2461 100.54H45.6131L46.1326 97.6388Z" fill="white"/>
+                  <path d="M92.3805 61.8016L92.6619 60.2214H94.3071L94.0906 61.3687L94.9998 62.4294H99.589L100.845 61.3687L101.429 58.0567L100.585 57.0176H96.2553L96.5151 55.5456H100.845L102.057 54.5065L102.641 51.2811L101.732 50.2204H97.2727L96.0172 51.2811L95.8007 52.4284H94.1556L94.4803 50.6317L96.6883 48.7484H102.598L104.351 50.8482L103.615 54.9828L102.078 56.2816L103.161 57.6021L102.381 62.0614L100.217 63.9014H94.1123L92.3805 61.8016Z" fill="white"/>
+                  <path d="M151.374 38.176H143.928L144.382 35.6216L152.522 26.1185H155.141L153.279 36.704H155.119L154.86 38.176H153.02L152.478 41.2715H150.833L151.374 38.176ZM151.634 36.7472L153.258 27.504H153.128L145.941 35.8814L145.79 36.7472H151.634Z" fill="white"/>
+                  <path d="M206.162 39.1717L206.443 37.5915H208.089L207.872 38.7388L208.781 39.7995H213.327L214.583 38.7388L215.362 34.4094L214.453 33.3487H207.396L208.673 26.1185H218.154L217.895 27.5689H210.015L209.258 31.8767H215.297L217.072 33.9981L216.098 39.4315L213.955 41.2715H207.894L206.162 39.1717Z" fill="white"/>
+                  <path d="M261.538 61.8016L263.508 50.6101L265.716 48.7484H271.734L273.509 50.8698L273.228 52.4284H271.583L271.799 51.2811L270.89 50.2204H266.301L265.045 51.2811L264.136 56.3898L266.193 54.6364H270.803L272.557 56.7362L271.626 62.0614L269.461 63.9014H263.27L261.538 61.8016ZM268.834 62.4294L270.089 61.3687L270.847 57.1691L269.938 56.1084H266.366L263.79 58.2948L263.249 61.3687L264.158 62.4294H268.834Z" fill="white"/>
+                  <path d="M316.705 87.6812L316.835 86.8586H309.02L309.28 85.3866H318.74L318.328 87.7894L310.167 100.54H308.436L316.705 87.6812Z" fill="white"/>
+                  <path d="M333.896 141.544L334.675 137.106L336.277 135.742L335.346 134.595L336.082 130.374L338.29 128.491H344.351L346.083 130.59L345.347 134.79L343.983 135.937L345.109 137.301L344.329 141.804L342.143 143.644H335.627L333.896 141.544ZM342.533 135.223L343.81 134.162L344.373 131.023L343.464 129.963H338.874L337.619 131.023L337.056 134.162L337.944 135.223H342.533ZM341.537 142.172L342.793 141.111L343.399 137.712L342.511 136.652H337.489L336.212 137.712L335.606 141.111L336.515 142.172H341.537Z" fill="white"/>
+                  <path d="M344.928 191.113L345.209 189.533H346.854L346.638 190.68L347.547 191.741H352.006L353.262 190.68L354.128 185.875L352.309 187.411H347.374L345.729 185.42L346.681 179.943L348.889 178.06H355.015L356.769 180.16L354.799 191.373L352.634 193.213H346.659L344.928 191.113ZM352.136 185.939L354.452 183.97L355.059 180.593L354.149 179.532H349.474L348.218 180.593L347.482 184.879L348.37 185.939H352.136Z" fill="white"/>
+                </g>
+                <!-- RPM needle - red, draws horizontally pointing LEFT from center (184, 200) -->
+                <line id="rpmNeedle" x1="184" y1="200" x2="30" y2="200"
+                      stroke="#ff4444" stroke-width="4" stroke-linecap="round" />
+                <!-- RPM x 1000 label -->
+                <text x="184" y="70" text-anchor="middle" fill="#737373" font-size="11" font-family="'Work Sans', sans-serif" font-weight="400">RPM x 1000</text>
+                <defs>
+                  <clipPath id="clip0_540_1788">
+                    <rect width="368" height="199.153" fill="white"/>
+                  </clipPath>
+                </defs>
+              </svg>
+            </div>
+
+            <!-- Status Bar (Connection, Time, Temperature) -->
+            <div class="status-bar-top">
+              <div class="connection-status">
+                <img src="chain.svg" id="chainIcon" class="connection-icon" alt="Disconnected" />
+                <img src="network.svg" id="networkIcon" class="connection-icon hidden" alt="Connected" />
+              </div>
+              <div class="time-display-new">
+                <span id="clock" class="clock-new">12:00</span>
+              </div>
+              <div class="temperature-display">
+                <span id="temperature" class="temperature-value">24°C</span>
+              </div>
+            </div>
+
+            <!-- Speed Display (centered between white lines) -->
+            <div class="speed-display-new">
+              <img src="performance.svg" id="performanceIcon" class="performance-icon" alt="Performance Mode" />
+              <div class="speed-row">
+                <div class="speed-value" id="speedValue">0</div>
+                <span class="speed-unit-text">km/h</span>
+              </div>
+            </div>
+
+            <!-- Gear Indicator (centered between white lines, right side) -->
+            <div class="gear-display-new">
+              <div class="gear-value" id="gearDisplay">N</div>
+            </div>
+
+            <!-- Info Box (below speedometer, above needle) -->
+            <div class="info-box">
+              <svg class="info-box-svg" viewBox="0 0 404 160" preserveAspectRatio="none">
+                <path d="M401.407 159L309.907 1H81.407L1.90698 159H401.407Z" fill="#000000"/>
+              </svg>
+              <div class="info-box-content" id="infoBoxContent"></div>
+            </div>
+
+            <!-- Radial 5 Fuel Gauge (bottom left with F text) -->
+            <div class="fuel-gauge-radial">
+              <svg class="fuel-radial" viewBox="0 0 80 100" preserveAspectRatio="xMidYMid meet">
+                <!-- Segment 1 (140deg) -->
+                <g transform="translate(29.93, 89.26)" data-segment="0">
+                  <g transform="rotate(140 11.382 8.7485)">
+                    <path class="fuel-segment" d="M22.7635 0.3C22.6846 6.04564 22.3336 11.7843 21.7117 17.4968L0 15.1332C0.54725 10.1062 0.856124 5.05617 0.925583 0L22.7635 0.3Z" fill="#FF3535" opacity="1"/>
+                  </g>
+                </g>
+                <!-- Segment 2 (147deg) -->
+                <g transform="translate(18.65, 72.2)" data-segment="1">
+                  <g transform="rotate(147 11.382 8.7485)">
+                    <path class="fuel-segment" d="M22.7635 0.3C22.6846 6.04564 22.3336 11.7843 21.7117 17.4968L0 15.1332C0.54725 10.1062 0.856124 5.05617 0.925583 0L22.7635 0.3Z" fill="#FFD700" opacity="1"/>
+                  </g>
+                </g>
+                <!-- Segment 3 (154deg) -->
+                <g transform="translate(9.8, 54.09)" data-segment="2">
+                  <g transform="rotate(154 11.382 8.7485)">
+                    <path class="fuel-segment" d="M22.7635 0.3C22.6846 6.04564 22.3336 11.7843 21.7117 17.4968L0 15.1332C0.54725 10.1062 0.856124 5.05617 0.925583 0L22.7635 0.3Z" fill="#FFD700" opacity="1"/>
+                  </g>
+                </g>
+                <!-- Segment 4 (161deg) -->
+                <g transform="translate(3.52, 35.21)" data-segment="3">
+                  <g transform="rotate(161 11.382 8.7485)">
+                    <path class="fuel-segment" d="M22.7635 0.3C22.6846 6.04564 22.3336 11.7843 21.7117 17.4968L0 15.1332C0.54725 10.1062 0.856124 5.05617 0.925583 0L22.7635 0.3Z" fill="#FFD700" opacity="1"/>
+                  </g>
+                </g>
+                <!-- F text label -->
+                <text x="35" y="42" fill="white" font-family="'Chakra Petch', sans-serif" font-size="16" font-weight="500">F</text>
+              </svg>
+            </div>
+
+            <!-- Vector 17 Frame Overlay -->
+            <div class="frame-overlay">
+              <svg class="frame-vector" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid meet">
+                <!-- Top horizontal divider line (moved down to avoid overlap with numbers) -->
+                <path d="M10 215H76.9086L123.5 150H257L307.559 215H376" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+                <!-- Bottom horizontal line below gear -->
+                <path d="M353 274H297.5L262 231H114" stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.8"/>
+              </svg>
+            </div>
+
+            <!-- ODO Display (bottom center as per frame design) -->
+            <div class="odo-display-new">
+              <span class="odo-label">ODO</span>
+              <span id="odoValue" class="odo-value">264.0</span>
+              <span class="odo-unit">Km</span>
+            </div>
+
+            <!-- Warning & Indicator Lights (Bottom row with icons) -->
+            <div class="indicator-lights">
+              <!-- Fuel Icon (above left indicator) -->
+              <div class="fuel-icon-analog">
+                <svg width="14" height="20" viewBox="0 0 14 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.7297 4.381C12.7387 5.6508 13.4955 7.1746 14 8.9524V16.1905C14 17.0321 13.3224 17.7143 12.4865 17.7143C11.6506 17.7143 10.973 17.0321 10.973 16.1905V12.381C10.973 11.5394 10.2954 10.8571 9.45946 10.8571H8.7027M9.83784 20H0H9.83784ZM8.7027 20V5.5238C8.7027 4.6822 8.02508 4 7.18919 4H2.64865C1.81276 4 1.13514 4.6822 1.13514 5.5238V20H8.7027ZM7.56757 10.8571H2.27027H7.56757Z" stroke="white" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <!-- Left turn signal (bottom left) - User's SVG file -->
+              <div id="leftIndicator" class="indicator indicator-left">
+                <img src="left-indicator.svg" alt="Left Indicator" class="indicator-arrow" />
+              </div>
+              <!-- Right turn signal (bottom right) - User's SVG file -->
+              <div id="rightIndicator" class="indicator indicator-right">
+                <img src="right-indicator.svg" alt="Right Indicator" class="indicator-arrow" />
+              </div>
+              <!-- Bottom center icons row -->
+              <div class="bottom-icons">
+                <div id="absLight" class="icon-item dim">
+                  <img src="Abs.svg" alt="ABS" class="icon-svg" />
+                </div>
+                <div id="warningLight" class="icon-item dim">
+                  <img src="Warning.svg" alt="Warning" class="icon-svg" />
+                </div>
+                <div id="engineLight" class="icon-item dim">
+                  <img src="engine.svg" alt="Engine" class="icon-svg" />
+                </div>
+                <div id="headlightIcon" class="icon-item dim">
+                  <img src="Headlight.svg" alt="Headlight" class="icon-svg" />
+                </div>
+              </div>
+            </div>
+            </div>
+            <!-- End Analog Display -->
+
+            <!-- Digital Display Mode (Frame 102) -->
+            <div class="digital-display hidden" id="digitalDisplay">
+              <!-- Frame 102 - Full Circle Display -->
+              <div class="frame-102-container">
+                <!-- Background Circle (same as analog) -->
+                <div class="circular-bg-digital"></div>
+                
+                <!-- Complete Frame 102 SVG as Base -->
+                <svg width="384" height="384" viewBox="0 0 384 384" fill="none" xmlns="http://www.w3.org/2000/svg" class="frame-102-base">
+                  <defs>
+                    <radialGradient id="bgGradientDigital" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" style="stop-color:#1a1a1a;stop-opacity:1" />
+                      <stop offset="100%" style="stop-color:#0a0a0a;stop-opacity:1" />
+                    </radialGradient>
+                  </defs>
+                  <circle cx="192" cy="192" r="192" fill="url(#bgGradientDigital)"/>
+                  
+                  <!-- RPM Gauge Arc Segments (Top) - Will change from gray to cyan -->
+                  <g id="digitalRpmGaugeGroup">
+                    <path id="digitalRpmSeg1" class="rpm-segment" d="M7.98894 187.221C8.4256 168.668 11.6665 150.288 17.6017 132.705L22.8318 134.47C17.0746 151.526 13.931 169.355 13.5074 187.351L7.98894 187.221Z" fill="#D9D9D9"/>
+                    <path id="digitalRpmSeg2" class="rpm-segment" d="M20.5495 124.837C27.3261 107.56 36.6798 91.4004 48.2928 76.9079L52.6039 80.349C41.3392 94.4068 32.2662 110.081 25.6928 126.841L20.5495 124.837Z" fill="#D9D9D9"/>
+                    <path id="digitalRpmSeg3" class="rpm-segment" d="M53.7603 70.4879C66.0467 56.5772 80.3732 44.5974 96.2535 34.955L99.1288 39.6599C83.7249 49.013 69.8282 60.6334 57.9104 74.1268L53.7603 70.4879Z" fill="#D9D9D9"/>
+                    <path id="digitalRpmSeg4" class="rpm-segment" d="M103.629 30.7276C119.93 21.8545 137.487 15.4939 155.705 11.8617L156.797 17.2672C139.126 20.7904 122.095 26.9602 106.283 35.5671L103.629 30.7276Z" fill="#D9D9D9"/>
+                    <path id="digitalRpmSeg5" class="rpm-segment" d="M164.147 10.3628C182.496 7.58258 201.163 7.59359 219.516 10.3955L218.689 15.851C200.887 13.1332 182.779 13.1225 164.98 15.8193L164.147 10.3628Z" fill="#D9D9D9"/>
+                    <path id="digitalRpmSeg6" class="rpm-segment" d="M228.007 11.8594C246.204 15.4996 263.742 21.8712 280.026 30.758L277.376 35.6026C261.58 26.9824 244.568 20.8019 226.917 17.271L228.007 11.8594Z" fill="#D9D9D9"/>
+                    <path id="digitalRpmSeg7" class="rpm-segment" d="M287.497 35.0383C303.36 44.667 317.667 56.6358 329.933 70.5385L325.781 74.1835C313.883 60.6979 300.005 49.0881 284.617 39.7482L287.497 35.0383Z" fill="#D9D9D9"/>
+                    <path id="digitalRpmSeg8" class="rpm-segment rpm-redline" d="M335.434 77.0924C347.05 91.5632 356.404 107.7 363.177 124.956L358.027 126.961C351.457 110.222 342.384 94.5693 331.116 80.5326L335.434 77.0924Z" fill="#FF3535"/>
+                    <path id="digitalRpmSeg9" class="rpm-segment rpm-redline" d="M366.043 132.939C371.998 150.515 375.258 168.884 375.712 187.423L370.19 187.548C369.75 169.565 366.587 151.747 360.81 134.699L366.043 132.939Z" fill="#FF3535"/>
+                  </g>
+                  
+                  <!-- Navigation Map Area (Upper Semi-Circle) - Masked -->
+                  <defs>
+                    <mask id="navMask" maskUnits="userSpaceOnUse" x="20" y="20" width="344" height="172">
+                      <circle cx="192" cy="192" r="171.5" fill="white"/>
+                      <rect x="20" y="192" width="344" height="172" fill="black"/>
+                    </mask>
+                  </defs>
+                  
+                  <!-- Vector Lines -->
+                  <path d="M19 244H139.5L163.5 194H320L342.5 244H360" stroke="white" stroke-linecap="round"/>
+                  <path d="M333.5 302H295.054L275.5 259H168.5" stroke="white" stroke-linecap="round"/>
+                </svg>
+
+                <!-- Ride Information Carousel (Upper Half) -->
+                <div class="ride-info-carousel" id="rideInfoCarousel">
+                  <!-- Screen 1: Trip Information -->
+                  <div class="info-screen active" data-screen="trip">
+                    <div class="info-title">TRIP A</div>
+                    <div class="info-grid">
+                      <div class="info-item">
+                        <span class="info-label">TRIP</span>
+                        <span class="info-value" id="tripDistance">24.3 km</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">AVG SPEED</span>
+                        <span class="info-value" id="avgSpeed">42 km/h</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">MAX SPEED</span>
+                        <span class="info-value" id="maxSpeed">87 km/h</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">TIME</span>
+                        <span class="info-value" id="tripTime">35 min</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">AVG FUEL</span>
+                        <span class="info-value" id="avgFuel">32.5 km/l</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">RANGE</span>
+                        <span class="info-value" id="rangeLeft">248 km</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Screen 2: Bike Health -->
+                  <div class="info-screen" data-screen="health">
+                    <div class="info-title">BIKE HEALTH</div>
+                    <div class="info-grid">
+                      <div class="info-item">
+                        <span class="info-label">ENGINE TEMP</span>
+                        <span class="info-value" id="engineTemp">87°C</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">BATTERY</span>
+                        <span class="info-value" id="batteryVoltage">13.8 V</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">OIL PRESS</span>
+                        <span class="info-value" id="oilPressure">NORMAL</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">COOLANT</span>
+                        <span class="info-value" id="coolantTemp">82°C</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">SIDE STAND</span>
+                        <span class="info-value" id="sideStand">UP</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">SERVICE IN</span>
+                        <span class="info-value" id="serviceKm">1840 km</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Screen 3: Adventure Metrics -->
+                  <div class="info-screen" data-screen="adventure">
+                    <div class="info-title">ADVENTURE</div>
+                    <div class="info-grid">
+                      <div class="info-item">
+                        <span class="info-label">ALTITUDE</span>
+                        <span class="info-value" id="altitude">1247 m</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">COMPASS</span>
+                        <span class="info-value" id="compass">NE 45°</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">INCLINE</span>
+                        <span class="info-value" id="incline">+3.2°</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">AMBIENT</span>
+                        <span class="info-value" id="ambientTemp">22°C</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">RIDE TIME</span>
+                        <span class="info-value" id="rideTime">2h 14m</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">ELEVATION</span>
+                        <span class="info-value" id="elevation">+342 m</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Screen 4: Connectivity -->
+                  <div class="info-screen" data-screen="connectivity">
+                    <div class="info-title">CONNECTIVITY</div>
+                    <div class="info-grid">
+                      <div class="info-item">
+                        <span class="info-label">PHONE</span>
+                        <span class="info-value" id="phoneBattery">78%</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">BLUETOOTH</span>
+                        <span class="info-value" id="btStatus">CONNECTED</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">SIGNAL</span>
+                        <span class="info-value" id="signalStrength">4/5</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">CALLS</span>
+                        <span class="info-value" id="missedCalls">0 Missed</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">MEDIA</span>
+                        <span class="info-value" id="mediaStatus">⏸ Paused</span>
+                      </div>
+                      <div class="info-item">
+                        <span class="info-label">GPS</span>
+                        <span class="info-value" id="gpsStatus">LOCKED</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Carousel Indicators -->
+                  <div class="carousel-indicators">
+                    <span class="indicator active" data-index="0"></span>
+                    <span class="indicator" data-index="1"></span>
+                    <span class="indicator" data-index="2"></span>
+                    <span class="indicator" data-index="3"></span>
+                  </div>
+                </div>
+
+                <!-- Navigation Map Overlay (Upper Semi-Circle) -->
+                <div class="navigation-map-area" id="navigationArea">
+                  <div class="map-placeholder">
+                    <div class="nav-info">
+                      <div class="nav-distance" id="navDistance">500 m</div>
+                      <div class="nav-instruction" id="navInstruction">Turn Right on Main Street</div>
+                    </div>
+                    <div class="map-road"></div>
+                    <div class="map-lane-marker" style="top: 10%;"></div>
+                    <div class="map-lane-marker" style="top: 33%;"></div>
+                    <div class="map-lane-marker" style="top: 66%;"></div>
+                    <div class="map-arrow" id="navArrow">➡️</div>
+                  </div>
+                </div>
+
+                <!-- Digital Speedometer (Between Vector Lines) -->
+                <div class="digital-speed-center-new">
+                  <img src="performance.svg" id="digitalPerformanceIcon" class="digital-performance-icon-new" alt="Performance Mode" />
+                  <div class="digital-speed-row">
+                    <div class="digital-speed-value-new" id="digitalSpeed">0</div>
+                    <span class="digital-speed-unit-new">km/h</span>
+                  </div>
+                </div>
+
+                <!-- Digital Gear Display (Right of Speed) -->
+                <div class="digital-gear-center-new">
+                  <div id="digitalGear" class="digital-gear-value-new">N</div>
+                </div>
+
+                <!-- Second Line Row: Time-Temp (left), ODO (right) -->
+                <div class="digital-second-line-row">
+                  <!-- Time and Temperature Container (Left) -->
+                  <div class="digital-time-temp-container">
+                    <!-- Digital Time -->
+                    <div id="digitalClock" class="digital-clock">00:00</div>
+                    
+                    <!-- Digital Temperature -->
+                    <div class="digital-temperature-display">
+                      <span id="digitalTemperature" class="digital-temperature-value">22°C</span>
+                    </div>
+                  </div>
+                  
+                  <!-- Digital ODO Display (Right) -->
+                  <div class="digital-odo-display-new">
+                    <span class="digital-odo-label-new">ODO</span>
+                    <span id="digitalOdoValue" class="digital-odo-value-new">0.0</span>
+                    <span class="digital-odo-unit-new">km</span>
+                  </div>
+                </div>
+
+                <!-- Digital Icon Tray (Above fuel meter) -->
+                <div class="digital-icon-tray-above">
+                  <div id="digitalAbsLight" class="digital-icon-item dim">
+                    <img src="Abs.svg" alt="ABS" class="icon-svg" />
+                  </div>
+                  <div id="digitalWarningLight" class="digital-icon-item dim">
+                    <img src="Warning.svg" alt="Warning" class="icon-svg" />
+                  </div>
+                  <div id="digitalEngineLight" class="digital-icon-item dim">
+                    <img src="engine.svg" alt="Engine" class="icon-svg" />
+                  </div>
+                  <div id="digitalHeadlightIcon" class="digital-icon-item dim">
+                    <img src="Headlight.svg" alt="Headlight" class="icon-svg" />
+                  </div>
+                </div>
+
+                <!-- Bottom Line Row: Left Indicator, Fuel Meter, Right Indicator -->
+                <div class="digital-bottom-line-row">
+                  <!-- Left Indicator -->
+                  <div id="digitalLeftIndicator" class="digital-indicator digital-indicator-left-new">
+                    <img src="Left-indicator.svg" alt="Left Indicator Outline" class="indicator-outline" />
+                    <img src="left-indicator.svg" alt="Left Indicator Active" class="indicator-active" />
+                  </div>
+                  
+                  <!-- Digital Fuel Meter (Center Bottom with Segments) -->
+                  <div class="digital-fuel-meter-segments">
+                    <svg width="152" height="31" viewBox="0 0 152 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M11.7297 14.381C12.7387 15.6508 13.4955 17.1746 14 18.9524V26.1905C14 27.0321 13.3224 27.7143 12.4865 27.7143C11.6506 27.7143 10.973 27.0321 10.973 26.1905V22.381C10.973 21.5394 10.2954 20.8571 9.45946 20.8571H8.7027M9.83784 30H0H9.83784ZM8.7027 30V15.5238C8.7027 14.6822 8.02508 14 7.18919 14H2.64865C1.81276 14 1.13514 14.6822 1.13514 15.5238V30H8.7027ZM7.56757 20.8571H2.27027H7.56757Z" stroke="white" stroke-width="1.86564"/>
+                      <rect id="digitalFuelSeg1" class="digital-fuel-segment" data-segment="0" x="22" y="23" width="20" height="7" fill="#FF3535"/>
+                      <rect id="digitalFuelSeg2" class="digital-fuel-segment" data-segment="1" x="52" y="23" width="20" height="7" fill="#3a3a3a"/>
+                      <rect id="digitalFuelSeg3" class="digital-fuel-segment" data-segment="2" x="82" y="23" width="20" height="7" fill="#3a3a3a"/>
+                      <rect id="digitalFuelSeg4" class="digital-fuel-segment" data-segment="3" x="112" y="23" width="20" height="7" fill="#3a3a3a"/>
+                      <path d="M141.5 16H150.7V17.68H143.42V22.32H149.74V24H143.42V30H141.5V16Z" fill="white"/>
+                    </svg>
+                  </div>
+                  
+                  <!-- Right Indicator -->
+                  <div id="digitalRightIndicator" class="digital-indicator digital-indicator-right-new">
+                    <img src="Right-indicator.svg" alt="Right Indicator Outline" class="indicator-outline" />
+                    <img src="right-indicator.svg" alt="Right Indicator Active" class="indicator-active" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- End Digital Display -->
+
+            <!-- Navigation Overlay (when active) -->
+            <div class="nav-overlay hidden" id="navOverlay">
+              <div class="nav-arrow">↑</div>
+              <div class="nav-distance">500 m</div>
+              <div class="nav-instruction">Continue on Main St</div>
+            </div>
+
+            <!-- Settings Menu (when active) -->
+            <div class="settings-menu hidden" id="settingsMenu">
+              <div class="menu-title">SETTINGS</div>
+              <div class="menu-items">
+                <div class="menu-item active">Brightness</div>
+                <div class="menu-item">Units</div>
+                <div class="menu-item">Trip Reset</div>
+                <div class="menu-item">Bluetooth</div>
+                <div class="menu-item">Display</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Physical Controls Below Display -->
+        <div class="physical-controls">
+          <div class="control-section">
+            <div class="control-label">RIDE</div>
+            <button id="accel" class="btn-large btn-accel">THROTTLE</button>
+            <button id="brake" class="btn-large btn-brake">BRAKE</button>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">GEAR</div>
+            <button id="gearUp" class="btn-gear">▲ UP</button>
+            <button id="gearDown" class="btn-gear">▼ DOWN</button>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">INDICATORS</div>
+            <button id="leftTurn" class="btn-indicator">◀ LEFT</button>
+            <button id="rightTurn" class="btn-indicator">RIGHT ▶</button>
+            <button id="hazard" class="btn-indicator">⚠ HAZARD</button>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">LIGHTS</div>
+            <button id="toggleLight" class="btn-light">💡 HEADLIGHT</button>
+            <button id="toggleHighBeam" class="btn-light">◉ HIGH BEAM</button>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">DISPLAY</div>
+            <button id="displayMode" class="btn-mode">📊 ANALOG</button>
+            <button id="phoneConnect" class="btn-mode">📱 CONNECT PHONE</button>
+            <button id="themeToggle" class="btn-mode">☀️ LIGHT MODE</button>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">RIDER MODE</div>
+            <button id="modeEco" class="btn-mode">🌿 ECO</button>
+            <button id="modePerf" class="btn-mode">⚡ PERFORMANCE</button>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">HORN</div>
+            <button id="hornBtn" class="btn-horn">🔊 HORN</button>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">NAVIGATION</div>
+            <div class="joystick" id="joystick">
+              <button class="joy-btn joy-up" data-dir="up">▲</button>
+              <button class="joy-btn joy-down" data-dir="down">▼</button>
+              <button class="joy-btn joy-left" data-dir="left">◀</button>
+              <button class="joy-btn joy-right" data-dir="right">▶</button>
+              <button class="joy-btn joy-center" id="joyCenterTheme" data-dir="select" title="Toggle Theme"></button>
+            </div>
+          </div>
+
+          <div class="control-section">
+            <div class="control-label">IGNITION</div>
+            <button id="ignition" class="btn-ignition off">
+              <span class="ignition-icon">⚡</span>
+              <span class="ignition-text"></span>
+            </button>
+          </div>
+
+          <div class="control-section">
+            <button id="tripReset" class="btn-trip-reset">TRIP RESET</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="info-panel">
+        <h3>Royal Enfield Himalayan 450</h3>
+        <p><strong>Tripper Dash</strong> - 4" Circular TFT Display</p>
+        <div class="shortcuts">
+          <p><strong>Keyboard Shortcuts:</strong></p>
+          <p>W/S - Throttle/Brake | < > - Gears (or ↑/↓) | Q/E - Turn Signals | B - Horn</p>
+          <p>1/2 - ECO/PERFORMANCE | M - Display Mode | L - Headlight | H - High Beam</p>
+          <p>I/SPACE - Ignition | R - Trip Reset</p>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Enfield Himalayan 450 - Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div id="app">
+    <div class="dashboard-container">
+      <!-- Main circular background -->
+      <svg class="background-circle" viewBox="0 0 384 384" preserveAspectRatio="none">
+        <path d="M384 192C384 298.039 298.039 384 192 384C85.9613 384 0 298.039 0 192C0 85.9613 85.9613 0 192 0C298.039 0 384 85.9613 384 192Z" fill="#323232"/>
+      </svg>
+
+      <!-- RPM Gauge with existing needle from index.html -->
+      <div class="rpm-gauge-container">
+        <svg class="rpm-gauge" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet">
+          <path id="speedArcTrack" class="speed-arc-track" d="" />
+          <g id="rpmTicks"></g>
+          <!-- RPM needle -->
+          <line id="rpmNeedle" x1="200" y1="200" x2="45" y2="200" stroke="#ff4444" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        
+        <!-- RPM segment indicators (9 segments, 0-9k RPM) -->
+        <div class="rpm-segments">
+          <!-- Segment 0 at bottom left -->
+          <div class="rpm-segment" data-segment="0" style="left: 8px; top: 131.94px; transform: rotate(180deg);">
+            <svg viewBox="0 0 15 55" preserveAspectRatio="none">
+              <path d="M14.8428 0.129882C14.4062 18.6829 11.1652 37.063 5.23008 54.6464L0 52.8811C5.75711 35.8251 8.9008 17.9964 9.32436 0L14.8428 0.129882Z" fill="#D9D9D9"/>
+            </svg>
+          </div>
+          <!-- Segments 1-8 (positioned around arc) -->
+          <div class="rpm-segment" data-segment="1" style="left: 12.52px; top: 72.84px; transform: rotate(199.932deg) skewX(-0.136deg);"></div>
+          <div class="rpm-segment" data-segment="2" style="left: 45.7px; top: 27.93px; transform: rotate(219.896deg) skewX(-0.208deg);"></div>
+          <div class="rpm-segment" data-segment="3" style="left: 95.54px; top: 2.63px; transform: rotate(239.909deg) skewX(-0.183deg);"></div>
+          <div class="rpm-segment" data-segment="4" style="left: 156.03px; top: 0; transform: rotate(259.964deg) skewX(-0.072deg);"></div>
+          <div class="rpm-segment" data-segment="5" style="left: 217.29px; top: 10.9px; transform: rotate(280.036deg) skewX(0.072deg);"></div>
+          <div class="rpm-segment" data-segment="6" style="left: 271.94px; top: 34.02px; transform: rotate(300.091deg) skewX(0.183deg);"></div>
+          <div class="rpm-segment" data-segment="7" style="left: 315.96px; top: 76.01px; transform: rotate(320.104deg) skewX(0.208deg);"></div>
+          <div class="rpm-segment" data-segment="8" style="left: 344.04px; top: 131.82px; transform: rotate(340.068deg) skewX(0.136deg);"></div>
+        </div>
+
+        <!-- RPM labels -->
+        <div class="rpm-labels">
+          <span class="rpm-label" style="left: 8.6px; top: 172.21px;">o</span>
+          <span class="rpm-label" style="left: 21.58px; top: 122.64px;">1</span>
+          <span class="rpm-label" style="left: 45.37px; top: 79.54px;">2</span>
+          <span class="rpm-label" style="left: 91.88px; top: 42.9px;">3</span>
+          <span class="rpm-label" style="left: 143.8px; top: 20.27px;">4</span>
+          <span class="rpm-label" style="left: 205.45px; top: 20.27px;">5</span>
+          <span class="rpm-label" style="left: 260.61px; top: 42.9px;">6</span>
+          <span class="rpm-label" style="left: 307.12px; top: 79.54px;">7</span>
+          <span class="rpm-label" style="left: 333.07px; top: 122.64px;">8</span>
+          <span class="rpm-label" style="left: 343.89px; top: 172.21px;">9</span>
+          <span class="rpm-unit">rpm x 1000</span>
+        </div>
+      </div>
+
+      <!-- Time and Temperature -->
+      <div class="time-temp-display">
+        <span id="timeDisplay" class="time">12:00</span>
+        <span class="separator">|</span>
+        <span id="tempDisplay" class="temp">25 C</span>
+      </div>
+
+      <!-- Speed Display -->
+      <div class="speed-display">
+        <span id="speedValue">0</span>
+      </div>
+
+      <!-- Gear Display -->
+      <div class="gear-display">
+        <span id="gearValue">N</span>
+      </div>
+
+      <!-- km/h unit -->
+      <div class="speed-unit">km/h</div>
+
+      <!-- Top horizontal line (Vector 17) -->
+      <svg class="vector-line vector-17" viewBox="0 0 367 66">
+        <path d="M0.5 65.5H67.4086L114 0.5H247.5L298.059 65.5H366.5" stroke="white" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Bottom horizontal line (Vector 18) -->
+      <svg class="vector-line vector-18" viewBox="0 0 240 44">
+        <path d="M239.5 43.5H184L148.5 0.5H0.5" stroke="white" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Bottom center icons -->
+      <div class="bottom-icons">
+        <div id="absIcon" class="icon-item">
+          <img src="Abs.svg" alt="ABS" />
+        </div>
+        <div id="fuelIcon" class="icon-item">
+          <svg viewBox="0 0 15 18">
+            <path d="M11.7297 1.31377C12.7387 2.58361 13.4955 4.10742 14 5.8852V13.1233C14 13.9649 13.3224 14.6471 12.4865 14.6471C11.6506 14.6471 10.973 13.9649 10.973 13.1233V9.31377C10.973 8.4722 10.2954 7.78996 9.45946 7.78996H8.7027M9.83784 16.9328H0H9.83784ZM8.7027 16.9328V2.45663C8.7027 1.61505 8.02508 0.932821 7.18919 0.932821H2.64865C1.81276 0.932821 1.13514 1.61505 1.13514 2.45663V16.9328H8.7027ZM7.56757 7.78996H2.27027H7.56757Z" stroke="white" stroke-width="1.86564"/>
+          </svg>
+        </div>
+        <div id="engineIcon" class="icon-item">
+          <img src="engine.svg" alt="Engine"/>
+        </div>
+        <div id="headlightIcon" class="icon-item">
+          <img src="Headlight.svg" alt="Headlight"/>
+        </div>
+      </div>
+
+      <!-- ODO Display -->
+      <div class="odo-display">
+        <span class="odo-label">ODO</span>
+        <span id="odoValue" class="odo-value">0.00</span>
+        <span class="odo-unit">Km</span>
+      </div>
+
+      <!-- Turn Signals -->
+      <div id="leftSignal" class="turn-signal left">
+        <img src="Left indicator.svg" alt="Left"/>
+      </div>
+      <div id="rightSignal" class="turn-signal right">
+        <img src="Right indicator.svg" alt="Right" style="transform: rotate(180deg);"/>
+      </div>
+
+      <!-- Fuel gauge segments (4 segments bottom left) -->
+      <div class="fuel-segments">
+        <div class="fuel-segment" data-segment="0" style="left: 29.93px; top: 269.26px; transform: rotate(140deg);">
+          <svg viewBox="0 0 15 55" preserveAspectRatio="none">
+            <path d="M14.8428 0.129882C14.4062 18.6829 11.1652 37.063 5.23008 54.6464L0 52.8811C5.75711 35.8251 8.9008 17.9964 9.32436 0L14.8428 0.129882Z" fill="#D9D9D9"/>
+          </svg>
+        </div>
+        <div class="fuel-segment" data-segment="1" style="left: 18.65px; top: 252.2px; transform: rotate(147deg);">
+          <svg viewBox="0 0 15 55" preserveAspectRatio="none">
+            <path d="M14.8428 0.129882C14.4062 18.6829 11.1652 37.063 5.23008 54.6464L0 52.8811C5.75711 35.8251 8.9008 17.9964 9.32436 0L14.8428 0.129882Z" fill="#D9D9D9"/>
+          </svg>
+        </div>
+        <div class="fuel-segment" data-segment="2" style="left: 9.8px; top: 234.09px; transform: rotate(154deg);">
+          <svg viewBox="0 0 15 55" preserveAspectRatio="none">
+            <path d="M14.8428 0.129882C14.4062 18.6829 11.1652 37.063 5.23008 54.6464L0 52.8811C5.75711 35.8251 8.9008 17.9964 9.32436 0L14.8428 0.129882Z" fill="#D9D9D9"/>
+          </svg>
+        </div>
+        <div class="fuel-segment" data-segment="3" style="left: 3.52px; top: 215.21px; transform: rotate(161deg);">
+          <svg viewBox="0 0 15 55" preserveAspectRatio="none">
+            <path d="M14.8428 0.129882C14.4062 18.6829 11.1652 37.063 5.23008 54.6464L0 52.8811C5.75711 35.8251 8.9008 17.9964 9.32436 0L14.8428 0.129882Z" fill="#D9D9D9"/>
+          </svg>
+        </div>
+        <span class="fuel-label">F</span>
+      </div>
+
+      <!-- Performance Icon -->
+      <div id="performanceIcon" class="icon-performance">
+        <img src="performance.svg" alt="Performance"/>
+      </div>
+    </div>
+
+    <!-- Physical Controls (from original app) -->
+    <div class="physical-controls">
+      <div class="control-section">
+        <div class="control-label">RIDE</div>
+        <button id="accel" class="btn-large btn-accel">THROTTLE</button>
+        <button id="brake" class="btn-large btn-brake">BRAKE</button>
+      </div>
+
+      <div class="control-section">
+        <div class="control-label">GEAR</div>
+        <button id="gearUp" class="btn-gear">▲ UP</button>
+        <button id="gearDown" class="btn-gear">▼ DOWN</button>
+      </div>
+
+      <div class="control-section">
+        <div class="control-label">INDICATORS</div>
+        <button id="leftTurn" class="btn-indicator">◀ LEFT</button>
+        <button id="rightTurn" class="btn-indicator">RIGHT ▶</button>
+        <button id="hazard" class="btn-indicator">⚠ HAZARD</button>
+      </div>
+
+      <div class="control-section">
+        <div class="control-label">LIGHTS</div>
+        <button id="toggleLight" class="btn-light">💡 HEADLIGHT</button>
+        <button id="toggleHighBeam" class="btn-light">◉ HIGH BEAM</button>
+      </div>
+
+      <div class="control-section">
+        <div class="control-label">RIDER MODE</div>
+        <button id="modeEco" class="btn-mode">🌿 ECO</button>
+        <button id="modePerf" class="btn-mode active">⚡ PERFORMANCE</button>
+      </div>
+
+      <div class="control-section">
+        <div class="control-label">HORN</div>
+        <button id="hornBtn" class="btn-horn">🔊 HORN</button>
+      </div>
+
+      <div class="control-section">
+        <div class="control-label">IGNITION</div>
+        <button id="ignition" class="btn-ignition off">
+          <span class="ignition-icon">⚡</span>
+          <span class="ignition-text">START</span>
+        </button>
+      </div>
+
+      <div class="control-section">
+        <button id="tripReset" class="btn-trip-reset">TRIP RESET</button>
+      </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+      <h3>Royal Enfield Himalayan 450</h3>
+      <p><strong>Dashboard Prototype</strong> - Integrated UI</p>
+      <div class="shortcuts">
+        <p><strong>Keyboard Shortcuts:</strong></p>
+        <p>W/S - Throttle/Brake | ↑/↓ - Gears | Q/E - Turn Signals</p>
+        <p>1/2 - ECO/PERFORMANCE | L - Headlight | H - High Beam</p>
+        <p>I/SPACE - Ignition | R - Trip Reset</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

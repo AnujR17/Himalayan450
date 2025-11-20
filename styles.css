@@ -1,0 +1,1845 @@
+/* Royal Enfield Himalayan 450 - Tripper Dash Authentic Styling */
+
+:root {
+  --display-size: 400px; /* 4-inch circular TFT (approx 101.6mm real size, scaled for screen) */
+  --re-orange: #ff4c00;
+  --re-cyan: #00d4ff;
+  --re-white: #f5f5f5;
+  --re-gray: #999;
+  --re-dark: #0a0a0a;
+  --re-panel: #151515;
+  
+  /* Dark mode (default) */
+  --bg-gradient-start: #0f0f0f;
+  --bg-gradient-end: #1a1a1a;
+  --display-bg-start: #0f0f0f;
+  --display-bg-end: #000;
+  --text-primary: #f5f5f5;
+  --text-secondary: #999;
+  --border-color: #333;
+}
+
+:root.light-mode {
+  --bg-gradient-start: #e8e8e8;
+  --bg-gradient-end: #f5f5f5;
+  --display-bg-start: #ffffff;
+  --display-bg-end: #f8f8f8;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --border-color: #ccc;
+  --re-white: #1a1a1a;
+  --re-gray: #666;
+  --re-dark: #f5f5f5;
+  --re-panel: #e8e8e8;
+}
+
+/* Light mode specific overrides */
+:root.light-mode .rpm-number,
+:root.light-mode .speed-value,
+:root.light-mode .gear-value,
+:root.light-mode .odo-value,
+:root.light-mode .odo-label,
+:root.light-mode .odo-unit,
+:root.light-mode .clock-new,
+:root.light-mode .temperature-value,
+:root.light-mode .digital-speed-value-new,
+:root.light-mode .digital-gear-value-new,
+:root.light-mode .digital-odo-value-new,
+:root.light-mode .digital-odo-label-new,
+:root.light-mode .digital-odo-unit-new,
+:root.light-mode .digital-clock,
+:root.light-mode .digital-temperature-value {
+  color: #1a1a1a;
+}
+
+:root.light-mode .speed-unit-left,
+:root.light-mode .speed-unit-right,
+:root.light-mode .digital-speed-unit-new {
+  color: #666;
+}
+
+/* Invert SVG icons in light mode */
+:root.light-mode .fuel-icon,
+:root.light-mode .connection-icon,
+:root.light-mode img[src*="chain.svg"],
+:root.light-mode img[src*="network.svg"],
+:root.light-mode img[src*="performance.svg"] {
+  filter: invert(1) brightness(0.2);
+}
+
+/* Invert frame/vector lines in light mode */
+:root.light-mode .frame-vector path,
+:root.light-mode .digital-vector-lines-overlay img {
+  filter: invert(1);
+}
+
+/* RPM gauge needle and ticks in light mode */
+:root.light-mode #rpmNeedle {
+  stroke: #1a1a1a;
+}
+
+:root.light-mode .rpm-tick,
+:root.light-mode .rpm-tick-major {
+  stroke: #666;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Rajdhani', 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* === TRIPPER DASH CONTAINER === */
+.tripper-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.tripper-dash {
+  width: var(--display-size);
+  height: var(--display-size);
+  position: relative;
+  border-radius: 50%;
+  box-shadow: 
+    0 0 60px rgba(0, 212, 255, 0.3),
+    0 10px 40px rgba(0, 0, 0, 0.8),
+    inset 0 0 40px rgba(0, 0, 0, 0.5);
+}
+
+.display-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.display-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  height: 92%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, var(--display-bg-start) 0%, var(--display-bg-end) 100%);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  transition: background 0.3s ease;
+}
+
+/* === SPEED ARC BACKGROUND === */
+.speed-arc-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+/* === RPM GAUGE === */
+.dial-layer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, 0%);
+  width: 98%;
+  height: 56%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rpm-gauge {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.speed-arc-track {
+  fill: none;
+  stroke: rgba(0, 212, 255, 0.12);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+.speed-arc-fill {
+  fill: none;
+  stroke: var(--re-cyan);
+  stroke-width: 18;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 16px rgba(0, 212, 255, 0.8));
+  transition: d 0.15s ease-out;
+}
+
+#rpmNeedle {
+  transform-origin: 200px 200px;
+  /* No CSS transition - JavaScript handles smooth animation */
+  stroke-width: 4;
+}
+
+.rpm-tick {
+  stroke: #666;
+  stroke-width: 2;
+}
+
+.rpm-tick-major {
+  stroke: #999;
+  stroke-width: 3;
+}
+
+.rpm-number {
+  fill: #999;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 18px;
+  font-weight: 400;
+  font-style: italic;
+  text-anchor: middle;
+}
+
+/* === STATUS BAR === */
+.status-bar {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 24px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--re-gray);
+  z-index: 5;
+}
+
+.rider-mode {
+  background: var(--re-orange);
+  color: #000;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.bt-icon {
+  margin-left: 8px;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* === STATUS BAR TOP (Connection, Time, Temperature) === */
+.status-bar-top {
+  position: absolute;
+  top: 29.5%;
+  left: 73%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 8;
+  width: 80%;
+  
+}
+
+.connection-status {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.connection-icon {
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease;
+  filter: brightness(0.8);
+}
+
+.connection-icon.hidden {
+  opacity: 0;
+}
+
+/* === TIME DISPLAY (NEW - Top center) === */
+.time-display-new {
+  flex-shrink: 0;
+}
+
+.clock-new {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #737373;
+  letter-spacing: 0.5px;
+}
+
+.temperature-display {
+  flex-shrink: 0;
+}
+
+.temperature-value {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #737373;
+  letter-spacing: 0.5px;
+}
+
+/* === SPEED DISPLAY (NEW - Between white lines) === */
+/* === SPEED DISPLAY (NEW - Between white lines) === */
+.speed-display-new {
+  position: absolute;
+  top: 46.5%;
+  left: 28%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 8;
+}
+
+.performance-icon {
+  width: 18px;
+  height: 18px;
+  opacity: 1;
+  filter: brightness(1.2) drop-shadow(0 0 6px rgba(255, 76, 0, 0.8)) drop-shadow(0 0 3px rgba(255, 76, 0, 0.6));
+  transition: opacity 0.3s ease;
+  position: absolute;
+  left: -5px;
+  bottom: 8px;
+}
+
+.performance-icon.hidden {
+  opacity: 0;
+  display: none;
+}
+
+.speed-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  position: relative;
+}
+
+.speed-value {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 64px;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1;
+  color: var(--re-white);
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  letter-spacing: -2px;
+  text-align: right;
+  min-width: 120px;
+}
+
+.speed-unit-text {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #737373;
+  letter-spacing: 0.5px;
+}
+
+.speed-unit-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: -8px;
+}
+
+.speed-unit-left,
+.speed-unit-right {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #737373;
+  letter-spacing: 0.5px;
+}
+
+/* === GEAR DISPLAY (NEW - Between white lines) === */
+.gear-display-new {
+  position: absolute;
+  top: 54%;
+  right: 14%;
+  z-index: 8;
+}
+
+.gear-value {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 48px;
+  font-weight: 600;
+  font-style: italic;
+  color: #00d9ff;
+  text-shadow: none;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.gear-value.neutral {
+  color: #00ff41;
+  text-shadow: 0 0 20px #00ff41, 0 0 40px #00ff41;
+}
+
+.gear-value.redline {
+  color: #ff0000;
+  text-shadow: 0 0 20px #ff0000, 0 0 40px #ff0000;
+  animation: redlinePulse 0.3s ease-in-out infinite;
+}
+
+@keyframes redlinePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* === INFO BOX (Below speedometer, above needle) === */
+.info-box {
+  position: absolute;
+  top: 45%;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  width: 210px;
+  height: 76px;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-box-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.info-box-content {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: #ffffff;
+  text-align: center;
+  padding: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+/* === ODO DISPLAY (NEW - Bottom center) === */
+.odo-display-new {
+  position: absolute;
+  bottom: 35%;
+  left: 51%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  z-index: 8;
+}
+
+.odo-label {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  color: #B9B9B9;
+  letter-spacing: 0.5px;
+}
+
+.odo-value {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--re-white);
+  letter-spacing: 0.5px;
+}
+
+.odo-unit {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: italic;
+  color: #B9B9B9;
+  letter-spacing: 0.5px;
+}
+
+/* === FUEL GAUGE SEGMENTS (RADIAL 5) === */
+.fuel-gauge-radial {
+  position: absolute;
+  width: 91px;
+  height: 91px;
+  bottom: 23%;
+  left: 0px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fuel-radial {
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+}
+
+.fuel-gauge-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fuel-segments {
+  width: 100%;
+  height: 100%;
+}
+
+.fuel-segment {
+  transition: opacity 0.3s ease, fill 0.3s ease;
+}
+
+.fuel-segment.active {
+  fill: #FFD700 !important;
+  opacity: 1 !important;
+}
+
+.fuel-segment.active.low-fuel {
+  fill: #FF3535 !important;
+  opacity: 1 !important;
+}
+
+.fuel-segment:not(.active) {
+  fill: #3a3a3a !important;
+  opacity: 0.4 !important;
+}
+
+/* Fuel Indicator Icon (visible alongside Radial 5) */
+.fuel-indicator-icon {
+  position: absolute;
+  bottom: 30%;
+  left: 4.5%;
+  width: 12px;
+  height: 15px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.fuel-icon {
+  width: 100%;
+  height: 100%;
+  filter: brightness(1.2) drop-shadow(0 0 4px rgba(255, 255, 255, 0.4));
+  opacity: 0.9;
+}
+
+/* === FRAME OVERLAY (Vector 17) === */
+.frame-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.frame-vector {
+  width: 100%;
+  height: 100%;
+}
+
+/* === FUEL GAUGE SEGMENTS === */
+.fuel-gauge-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.fuel-segments {
+  width: 100%;
+  height: 100%;
+}
+
+.fuel-segment {
+  transition: opacity 0.3s ease, fill 0.3s ease;
+}
+
+.fuel-segment.active {
+  fill: #FFBF00 !important;
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 4px #FFBF00);
+}
+
+/* === FRAME OVERLAY (Vector 17) === */
+.frame-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 7;
+}
+
+.frame-vector {
+  width: 100%;
+  height: 100%;
+}
+
+/* === INDICATOR LIGHTS === */
+.indicator-lights {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.indicator {
+  position: absolute;
+  opacity: 0.3;
+  color: #666;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.indicator.active {
+  opacity: 1;
+  color: #00c738;
+  filter: drop-shadow(0 0 12px #00c738);
+  animation: blink 0.6s infinite;
+}
+
+.indicator-arrow {
+  width: 26px;
+  height: 26px;
+  display: block;
+  filter: brightness(0) saturate(100%) invert(40%) sepia(0%) saturate(0%) hue-rotate(0deg);
+  transition: filter 0.3s ease;
+}
+
+.indicator.active .indicator-arrow {
+  filter: brightness(0) saturate(100%) invert(62%) sepia(98%) saturate(1456%) hue-rotate(75deg) brightness(101%) contrast(101%);
+  animation: blink 0.6s ease-in-out infinite;
+}
+
+.fuel-icon-analog {
+  position: absolute;
+  left: 18%;
+  bottom: 22%;
+  opacity: 0.7;
+}
+
+.indicator-left {
+  left: 19%;
+  bottom: 10%;
+}
+
+.indicator-right {
+  right: 19%;
+  bottom: 10%;
+}
+
+/* Bottom center icons row */
+.bottom-icons {
+  position: absolute;
+  bottom: 29%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-item {
+  opacity: 0.3;
+  transition: all 0.3s ease;
+}
+
+.icon-item.dim {
+  opacity: 0.25;
+  filter: brightness(0.4) grayscale(0.5);
+}
+
+.icon-item.bright {
+  opacity: 1;
+  filter: brightness(1.8) drop-shadow(0 0 10px currentColor) drop-shadow(0 0 20px currentColor);
+}
+
+.icon-svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.2; }
+}
+
+/* === NAVIGATION OVERLAY === */
+.nav-overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 8;
+  border-radius: 50%;
+  transition: opacity 0.3s ease;
+}
+
+.nav-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-arrow {
+  font-size: 80px;
+  color: var(--re-cyan);
+  filter: drop-shadow(0 0 20px var(--re-cyan));
+  margin-bottom: 12px;
+}
+
+.nav-distance {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--re-white);
+  margin-bottom: 8px;
+}
+
+.nav-instruction {
+  font-size: 14px;
+  color: var(--re-gray);
+  text-align: center;
+  padding: 0 32px;
+}
+
+/* === SETTINGS MENU === */
+.settings-menu {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 48px;
+  z-index: 9;
+  border-radius: 50%;
+  transition: opacity 0.3s ease;
+}
+
+.settings-menu.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--re-cyan);
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.menu-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 70%;
+}
+
+.menu-item {
+  padding: 10px 16px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--re-gray);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-item.active {
+  background: var(--re-orange);
+  border-color: var(--re-orange);
+  color: #000;
+}
+
+.menu-item:hover {
+  border-color: var(--re-cyan);
+}
+
+/* === PHYSICAL CONTROLS === */
+.physical-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  background: var(--re-panel);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  transition: background 0.3s ease;
+}
+
+.control-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--re-gray);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+button {
+  padding: 12px;
+  background: #222;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+
+:root.light-mode button {
+  background: #e0e0e0;
+  color: #1a1a1a;
+}
+
+button:hover {
+  border-color: var(--re-cyan);
+  background: #2a2a2a;
+}
+
+button:active {
+  transform: translateY(1px);
+  background: #1a1a1a;
+}
+
+.btn-large {
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.btn-accel {
+  background: linear-gradient(135deg, #1a4d1a 0%, #0d260d 100%);
+  border-color: #2a6b2a;
+}
+
+.btn-accel:hover {
+  border-color: #00ff9d;
+  box-shadow: 0 0 16px rgba(0, 255, 157, 0.3);
+}
+
+.btn-brake {
+  background: linear-gradient(135deg, #4d1a1a 0%, #260d0d 100%);
+  border-color: #6b2a2a;
+}
+
+.btn-brake:hover {
+  border-color: #ff4c4c;
+  box-shadow: 0 0 16px rgba(255, 76, 76, 0.3);
+}
+
+.btn-mode {
+  background: #1a1a1a;
+}
+
+.btn-mode:hover {
+  border-color: var(--re-orange);
+}
+
+.btn-mode.active {
+  background: linear-gradient(135deg, #ff4c00 0%, #cc3d00 100%);
+  border-color: var(--re-orange);
+  box-shadow: 0 0 20px rgba(255, 76, 0, 0.5);
+  font-weight: 700;
+}
+
+.btn-ignition {
+  background: linear-gradient(135deg, #1a4d1a 0%, #0d260d 100%);
+  border: 2px solid #2a6b2a;
+  grid-column: 1 / -1;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ignition::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 255, 157, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s ease, height 0.5s ease;
+}
+
+.btn-ignition:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.btn-ignition.on {
+  background: linear-gradient(135deg, #00ff9d 0%, #00d480 100%);
+  border-color: #00ff9d;
+  box-shadow: 0 0 30px rgba(0, 255, 157, 0.6);
+  animation: pulse 2s infinite;
+}
+
+.btn-ignition.on .ignition-text::after {
+  content: 'STOP';
+}
+
+.btn-ignition.on .ignition-text {
+  color: #000;
+}
+
+.btn-ignition.off .ignition-text::after {
+  content: 'START';
+}
+
+.ignition-icon {
+  font-size: 24px;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.btn-ignition.on .ignition-icon {
+  animation: rotate 2s linear infinite;
+}
+
+.ignition-text {
+  z-index: 1;
+  font-weight: 700;
+}
+
+.ignition-text::after {
+  transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 157, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 157, 0.8); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.btn-trip-reset {
+  background: #1a1a1a;
+  border-color: #444;
+  grid-column: 1 / -1;
+  font-size: 12px;
+  padding: 8px;
+}
+
+/* === JOYSTICK === */
+.joystick {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 4px;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.joy-btn {
+  padding: 8px;
+  font-size: 16px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+}
+
+.joy-up { grid-column: 2; grid-row: 1; }
+.joy-down { grid-column: 2; grid-row: 3; }
+.joy-left { grid-column: 1; grid-row: 2; }
+.joy-right { grid-column: 3; grid-row: 2; }
+.joy-center { grid-column: 2; grid-row: 2; background: #2a2a2a; border-color: var(--re-cyan); }
+
+/* === INFO PANEL === */
+.info-panel {
+  background: var(--re-panel);
+  padding: 16px 24px;
+  border-radius: 8px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.info-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--re-cyan);
+}
+
+.info-panel p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: var(--re-gray);
+}
+
+.shortcuts {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+}
+
+.shortcuts p {
+  margin: 4px 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  :root {
+    --display-size: 90vw;
+  }
+  
+  .physical-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .speed-value {
+    font-size: 48px;
+  }
+  
+  .gear-display {
+    font-size: 42px;
+  }
+}
+
+
+/* === ANALOG/DIGITAL MODE TOGGLE === */
+.analog-display,
+.digital-display {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.3s ease;
+}
+
+.analog-display.hidden,
+.digital-display.hidden {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+/* Display Startup Animations */
+.digital-display.startup-animation,
+.analog-display.startup-animation {
+  animation: displayStartup 0.8s ease-out;
+}
+
+@keyframes displayStartup {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* === DIGITAL DISPLAY MODE (Frame 102) === */
+.frame-102-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.frame-102-base {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* RPM Gauge Segments (Top Arc) - Change from gray to cyan */
+.rpm-segment {
+  transition: fill 0.3s ease;
+}
+
+.rpm-segment.active {
+  fill: var(--re-cyan) !important;
+}
+
+.rpm-segment.rpm-redline {
+  /* Keep red segments red even when inactive */
+  fill: #FF3535;
+}
+
+.rpm-segment.rpm-redline.active {
+  fill: #FF3535 !important;
+  filter: brightness(1.3);
+}
+
+/* Navigation Map Area */
+.navigation-map-area {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 160px;
+  border-radius: 160px 160px 0 0;
+  overflow: hidden;
+  z-index: 11;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.navigation-map-area.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Ride Info Carousel */
+.ride-info-carousel {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 160px;
+  border-radius: 160px 160px 0 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 10;
+  display: block;
+  opacity: 1;
+  padding: 12px 20px;
+  transition: opacity 0.3s ease;
+}
+
+.ride-info-carousel.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.info-screen {
+  display: none;
+  flex-direction: column;
+  height: 100%;
+}
+
+.info-screen.active {
+  display: flex;
+}
+
+.info-title {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--re-cyan);
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 12px;
+  flex: 1;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: center;
+  align-items: center;
+}
+
+.info-label {
+  font-family: 'Work Sans', sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.info-value {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--re-white);
+}
+
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.carousel-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: #444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  width: 18px;
+  background: var(--re-cyan);
+}
+
+:root.light-mode .ride-info-carousel {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+:root.light-mode .info-label {
+  color: #666;
+}
+
+:root.light-mode .carousel-dot {
+  background: #ccc;
+}
+
+:root.light-mode .carousel-dot.active {
+  background: var(--re-cyan);
+}
+
+.map-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #444;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 150px 150px 0 0;
+  position: relative;
+  padding: 15px;
+}
+
+/* Navigation Info Display */
+.nav-info {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 4;
+  width: 90%;
+}
+
+.nav-distance {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--re-cyan);
+  font-family: 'Chakra Petch', sans-serif;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.8);
+  margin-bottom: 2px;
+}
+
+.nav-instruction {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Work Sans', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Map Animation Elements */
+.map-road {
+  position: absolute;
+  width: 60px;
+  height: 200%;
+  background: linear-gradient(180deg, 
+    rgba(100, 100, 100, 0.3) 0%, 
+    rgba(80, 80, 80, 0.5) 50%, 
+    rgba(100, 100, 100, 0.3) 100%);
+  left: 50%;
+  transform: translateX(-50%);
+  animation: roadScroll 2s linear infinite;
+  z-index: 1;
+}
+
+.map-lane-marker {
+  position: absolute;
+  width: 4px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  left: 50%;
+  transform: translateX(-50%);
+  animation: laneScroll 1s linear infinite;
+  z-index: 2;
+}
+
+.map-lane-marker:nth-child(2) { animation-delay: -0.33s; top: 33%; }
+.map-lane-marker:nth-child(3) { animation-delay: -0.66s; top: 66%; }
+
+@keyframes roadScroll {
+  0% { transform: translateX(-50%) translateY(-50%); }
+  100% { transform: translateX(-50%) translateY(0%); }
+}
+
+@keyframes laneScroll {
+  0% { transform: translateX(-50%) translateY(-100px); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(-50%) translateY(100px); opacity: 0; }
+}
+
+.map-arrow {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 48px;
+  color: rgba(0, 212, 255, 0.9);
+  animation: arrowPulse 1.5s ease-in-out infinite;
+  z-index: 3;
+  filter: drop-shadow(0 0 8px rgba(0, 212, 255, 0.8));
+}
+
+@keyframes arrowPulse {
+  0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.8; }
+  50% { transform: translateX(-50%) translateY(-5px); opacity: 1; }
+}
+
+/* Digital Speedometer (Center - Large Display) */
+.digital-speed-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+}
+
+.digital-speed-display-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  position: relative;
+}
+
+.digital-speed-value-large {
+  font-size: 58px;
+  font-weight: 700;
+  color: var(--re-white);
+  line-height: 1;
+  letter-spacing: -2px;
+  text-align: center;
+  min-width: 120px;
+}
+
+.digital-speed-value-medium {
+  font-size: 58px;
+  font-weight: 700;
+  color: var(--re-white);
+  line-height: 1;
+  letter-spacing: -2px;
+  text-align: center;
+  min-width: 120px;
+}
+
+.digital-speed-unit-center {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--re-gray);
+  text-transform: lowercase;
+  margin-top: -5px;
+}
+
+.digital-performance-icon-center {
+  position: absolute;
+  left: -42px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 10px rgba(255, 76, 0, 0.9));
+}
+
+.digital-performance-icon-center.hidden {
+  display: none;
+}
+
+/* Digital Speedometer (Between Vector Lines - Same as Analog) */
+.digital-speed-center-new {
+  position: absolute;
+  top: 190px;
+  left: 55%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  z-index: 4;
+}
+
+.digital-speed-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  position: relative;
+}
+
+.digital-speed-value-new {
+  font-size: 56px;
+  font-weight: 700;
+  color: var(--re-white);
+  line-height: 1;
+  letter-spacing: -3px;
+  text-align: right;
+  font-family: 'Chakra Petch', sans-serif;
+  font-style: italic;
+  min-width: 110px;
+  margin-right: -10px;
+}
+
+.digital-speed-unit-new {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--re-gray);
+  text-transform: lowercase;
+  text-align: right;
+  margin-top: -23px;
+  margin-right: -60px;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.digital-performance-icon-new {
+  width: 16px;
+  height: 16px;
+  margin-right: -10px;
+  filter: drop-shadow(0 0 8px rgba(255, 76, 0, 0.9));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.digital-performance-icon-new:not(.hidden) {
+  opacity: 1;
+}
+
+.digital-performance-icon-new.hidden {
+  opacity: 0;
+}
+
+/* Digital Gear Display (Right of Speed - Same as Analog) */
+.digital-gear-center-new {
+  position: absolute;
+  top: 246px;
+  right: 50px;
+  z-index: 4;
+}
+
+.digital-gear-value-new {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--re-cyan);
+  text-shadow: 0 0 15px rgba(0, 212, 255, 0.8);
+  line-height: 1;
+  font-family: 'Chakra Petch', sans-serif;
+  font-style: italic;
+}
+
+.digital-gear-value-new.neutral {
+  color: #00ff00;
+  text-shadow: 0 0 15px rgba(0, 255, 0, 0.8);
+}
+
+.digital-gear-value-new.redline {
+  color: #ff3535;
+  text-shadow: 0 0 15px rgba(255, 53, 53, 0.8);
+}
+
+/* Digital Icon Tray (Above Fuel Meter) */
+.digital-icon-tray-above {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  z-index: 4;
+}
+
+.digital-icon-tray-above .digital-icon-item {
+  animation: iconRefresh 0.5s ease-out;
+}
+
+@keyframes iconRefresh {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Vector Lines Overlay */
+.digital-vector-lines-overlay {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 88%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.digital-vector-lines-overlay img {
+  width: 100%;
+  height: auto;
+}
+
+/* Second Line Row: ODO, Time, Temperature */
+.digital-second-line-row {
+  position: absolute;
+  top: 245px;
+  left: 64px;
+  right: 100px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 10px;
+  z-index: 3;
+}
+
+.digital-odo-display-new {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.digital-odo-label-new {
+  font-size: 11px;
+  color: var(--re-gray);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.digital-odo-value-new {
+  font-size: 14px;
+  color: var(--re-white);
+  font-weight: 700;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.digital-odo-unit-new {
+  font-size: 11px;
+  color: var(--re-gray);
+  font-weight: 500;
+  text-transform: lowercase;
+  font-family: 'Work Sans', sans-serif;
+}
+
+.digital-clock {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--re-white);
+  font-family: 'Work Sans', sans-serif;
+}
+
+.digital-temperature-display {
+  display: flex;
+  align-items: center;
+}
+
+.digital-temperature-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--re-white);
+  font-family: 'Work Sans', sans-serif;
+}
+
+/* Bottom Line Row: Indicators and Fuel Meter */
+.digital-bottom-line-row {
+  position: absolute;
+  bottom: 46px;
+  left: 30px;
+  right: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 25px;
+  z-index: 3;
+}
+
+.digital-fuel-meter-segments {
+  width: 152px;
+  height: 31px;
+  animation: fuelRefresh 0.6s ease-out 0.3s;
+}
+
+@keyframes fuelRefresh {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.digital-fuel-segment {
+  transition: fill 0.3s ease, opacity 0.3s ease;
+  fill: #3a3a3a;
+  opacity: 0.4;
+}
+
+.digital-fuel-segment.active {
+  fill: #FFD700 !important;
+  opacity: 1 !important;
+}
+
+.digital-fuel-segment.active.low-fuel {
+  fill: #FF3535 !important;
+  opacity: 1 !important;
+}
+
+.digital-indicator-left-new,
+.digital-indicator-right-new {
+  width: 24px;
+  height: 24px;
+  position: relative;
+}
+
+.digital-indicator .indicator-outline {
+  width: 100%;
+  height: 100%;
+  opacity: 0.5;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.digital-indicator .indicator-active {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: opacity 0.4s ease;
+}
+
+.digital-indicator-left-new.active .indicator-active,
+.digital-indicator-right-new.active .indicator-active {
+  opacity: 1;
+  animation: digitalIndicatorBlink 0.6s ease-in-out infinite;
+}
+
+@keyframes digitalIndicatorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.digital-indicator-left-new img,
+.digital-indicator-right-new img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Digital Icon Tray (Below bottom line with spacing) */
+.digital-icon-tray-spaced {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  z-index: 4;
+}
+
+/* Digital Fuel Meter (Bottom Left) */
+.digital-fuel-meter-bottom {
+  position: absolute;
+  bottom: 65px;
+  left: 25px;
+  width: 152px;
+  height: 31px;
+  z-index: 3;
+}
+
+.digital-fuel-meter-bottom img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Digital ODO Display (Bottom Center) */
+.digital-odo-center {
+  position: absolute;
+  bottom: 75px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  z-index: 4;
+}
+
+.digital-odo-label {
+  font-size: 10px;
+  color: var(--re-gray);
+  font-weight: 600;
+}
+
+.digital-odo-value {
+  font-size: 14px;
+  color: var(--re-white);
+  font-weight: 600;
+}
+
+.digital-odo-unit {
+  font-size: 10px;
+  color: var(--re-gray);
+  font-weight: 500;
+}
+
+/* Digital Icon Tray (Bottom Center Row - 4 icons) */
+.digital-icon-tray-bottom {
+  position: absolute;
+  bottom: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  z-index: 4;
+}
+
+.digital-icon-item {
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.digital-icon-item.dim {
+  opacity: 0.2;
+}
+
+.digital-icon-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Digital Indicators (Left/Right at Bottom) */
+.digital-indicators-bottom {
+  position: absolute;
+  bottom: 55px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 30px;
+  z-index: 4;
+}
+
+.digital-indicator {
+  width: 24px;
+  height: 24px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.digital-indicator.active {
+  opacity: 1;
+  animation: blink 0.6s ease-in-out infinite;
+}
+
+.digital-indicator img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+

@@ -1,0 +1,582 @@
+/* Royal Enfield Himalayan 450 - Dashboard CSS */
+
+:root {
+  --dash-size: 384px;
+  --dash-bg: #323232;
+  --text-white: #ffffff;
+  --text-gray: #878787;
+  --text-light-gray: #b9b9b9;
+  --text-medium-gray: #c3c3c3;
+  --segment-inactive: #D9D9D9;
+  --segment-active-rpm: #FF3535;
+  --segment-active-fuel: #ffffff;
+  --green-signal: #00c738;
+  --green-blink: #00ff00;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Work Sans', sans-serif;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+  color: var(--text-white);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* === DASHBOARD CONTAINER === */
+.dashboard-container {
+  position: relative;
+  width: var(--dash-size);
+  height: var(--dash-size);
+  overflow: hidden;
+}
+
+.background-circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* === RPM GAUGE === */
+.rpm-gauge-container {
+  position: absolute;
+  left: 8px;
+  top: 1px;
+  width: 368px;
+  height: 199.153px;
+  overflow: hidden;
+}
+
+.rpm-gauge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.speed-arc-track {
+  fill: none;
+  stroke: rgba(0, 212, 255, 0.12);
+  stroke-width: 18;
+  stroke-linecap: round;
+}
+
+#rpmNeedle {
+  transform-origin: 200px 200px;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.95));
+  transition: transform 0.05s ease-out;
+}
+
+/* RPM Segments */
+.rpm-segments {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.rpm-segment {
+  position: absolute;
+  width: 14.832px;
+  height: 54.406px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rpm-segment svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.rpm-segment.active svg path {
+  fill: var(--segment-active-rpm);
+  transition: fill 0.2s ease;
+}
+
+/* RPM Labels */
+.rpm-labels {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  font-family: 'Chakra Petch', monospace;
+  font-style: italic;
+  color: var(--text-white);
+  pointer-events: none;
+}
+
+.rpm-label {
+  position: absolute;
+  font-size: 21.647px;
+  line-height: 26.94px;
+  width: 12.979px;
+  height: 26.94px;
+  text-align: center;
+}
+
+.rpm-unit {
+  position: absolute;
+  left: calc(50% - 37px);
+  top: 50px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-gray);
+  white-space: pre;
+}
+
+.rpm-unit span {
+  font-family: 'Chakra Petch', monospace;
+  font-style: normal;
+}
+
+/* === TIME & TEMP === */
+.time-temp-display {
+  position: absolute;
+  left: 171px;
+  top: 118px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.time, .temp {
+  color: var(--text-light-gray);
+}
+
+.separator {
+  color: var(--text-white);
+}
+
+/* === SPEED DISPLAY === */
+.speed-display {
+  position: absolute;
+  left: 113px;
+  top: 140px;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 80px;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--text-white);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* === GEAR DISPLAY === */
+.gear-display {
+  position: absolute;
+  left: 309px;
+  top: 215px;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 48px;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--text-white);
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.gear-display.neutral {
+  color: var(--green-signal);
+}
+
+/* === SPEED UNIT === */
+.speed-unit {
+  position: absolute;
+  left: 254px;
+  top: 196px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-gray);
+  white-space: nowrap;
+}
+
+/* === VECTOR LINES === */
+.vector-line {
+  position: absolute;
+  pointer-events: none;
+}
+
+.vector-17 {
+  left: 10px;
+  top: 137px;
+  width: 366px;
+  height: 65px;
+}
+
+.vector-18 {
+  left: 114px;
+  top: 218px;
+  width: 239px;
+  height: 43px;
+}
+
+/* === BOTTOM ICONS === */
+.bottom-icons {
+  position: absolute;
+  left: 161.51px;
+  top: 251.05px;
+  display: flex;
+  gap: 7.832px;
+  align-items: flex-start;
+}
+
+.icon-item {
+  width: 19.874px;
+  height: 19.874px;
+  opacity: 1;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.icon-item img,
+.icon-item svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.icon-item.dim {
+  opacity: 0.2;
+  filter: brightness(0.3);
+}
+
+.icon-item.bright {
+  opacity: 1;
+  filter: brightness(1.5) drop-shadow(0 0 8px currentColor);
+}
+
+/* === ODO DISPLAY === */
+.odo-display {
+  position: absolute;
+  left: 137px;
+  top: 224px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 14px;
+}
+
+.odo-label {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  color: var(--text-gray);
+  font-weight: 400;
+}
+
+.odo-value {
+  position: absolute;
+  left: 43px;
+  top: 0;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text-medium-gray);
+  font-weight: 500;
+}
+
+.odo-unit {
+  position: absolute;
+  left: 105px;
+  top: 3px;
+  color: var(--text-gray);
+  font-weight: 400;
+}
+
+/* === TURN SIGNALS === */
+.turn-signal {
+  position: absolute;
+  width: 18px;
+  height: 15px;
+  opacity: 0.3;
+  transition: opacity 0.15s ease;
+}
+
+.turn-signal img {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.8);
+}
+
+.turn-signal.active {
+  opacity: 1;
+  animation: blink 0.6s infinite;
+}
+
+.turn-signal.active img {
+  filter: brightness(2.5) drop-shadow(0 0 8px var(--green-blink));
+}
+
+.turn-signal.left {
+  left: 72px;
+  top: 319px;
+}
+
+.turn-signal.right {
+  left: 293px;
+  top: 319px;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.3; }
+}
+
+/* === FUEL SEGMENTS === */
+.fuel-segments {
+  position: absolute;
+  left: 8px;
+  top: 5px;
+  width: 364px;
+  height: 364px;
+}
+
+.fuel-segment {
+  position: absolute;
+  width: 22.764px;
+  height: 17.497px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fuel-segment svg {
+  width: 100%;
+  height: 100%;
+}
+
+.fuel-segment.active svg path {
+  fill: var(--segment-active-fuel);
+  transition: fill 0.2s ease;
+}
+
+/* Low fuel indicator - segment 0 shows red */
+.fuel-segment[data-segment="0"].active svg path {
+  fill: #FF3535;
+}
+
+.fuel-label {
+  position: absolute;
+  left: 33px;
+  top: 204px;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-white);
+}
+
+/* === PERFORMANCE ICON === */
+.icon-performance {
+  position: absolute;
+  left: 251px;
+  top: 165px;
+  width: 18px;
+  height: 18px;
+  opacity: 0.3;
+  transition: opacity 0.3s ease, filter 0.3s ease;
+}
+
+.icon-performance img {
+  width: 100%;
+  height: 100%;
+}
+
+.icon-performance.active {
+  opacity: 1;
+  filter: brightness(1.5) drop-shadow(0 0 10px white);
+}
+
+/* === PHYSICAL CONTROLS === */
+.physical-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  background: #151515;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.control-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.control-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #999;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+
+button {
+  padding: 12px;
+  background: #222;
+  border: 1px solid #333;
+  color: var(--text-white);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.15s ease;
+}
+
+button:hover {
+  border-color: #00d4ff;
+  background: #2a2a2a;
+}
+
+button:active {
+  transform: translateY(1px);
+  background: #1a1a1a;
+}
+
+.btn-large {
+  padding: 16px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.btn-accel {
+  background: linear-gradient(135deg, #1a4d1a 0%, #0d260d 100%);
+  border-color: #2a6b2a;
+}
+
+.btn-accel:hover {
+  border-color: #00ff9d;
+  box-shadow: 0 0 16px rgba(0, 255, 157, 0.3);
+}
+
+.btn-brake {
+  background: linear-gradient(135deg, #4d1a1a 0%, #260d0d 100%);
+  border-color: #6b2a2a;
+}
+
+.btn-brake:hover {
+  border-color: #ff4c4c;
+  box-shadow: 0 0 16px rgba(255, 76, 76, 0.3);
+}
+
+.btn-mode.active {
+  background: linear-gradient(135deg, #ff4c00 0%, #cc3d00 100%);
+  border-color: #ff4c00;
+  box-shadow: 0 0 20px rgba(255, 76, 0, 0.5);
+  font-weight: 700;
+}
+
+.btn-ignition {
+  background: linear-gradient(135deg, #1a4d1a 0%, #0d260d 100%);
+  border: 2px solid #2a6b2a;
+  grid-column: 1 / -1;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.btn-ignition.on {
+  background: linear-gradient(135deg, #00ff9d 0%, #00d480 100%);
+  border-color: #00ff9d;
+  box-shadow: 0 0 30px rgba(0, 255, 157, 0.6);
+  animation: pulse 2s infinite;
+}
+
+.btn-ignition.on .ignition-text::after {
+  content: 'STOP';
+}
+
+.btn-ignition.off .ignition-text::after {
+  content: 'START';
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 157, 0.4); }
+  50% { box-shadow: 0 0 40px rgba(0, 255, 157, 0.8); }
+}
+
+.btn-trip-reset {
+  background: #1a1a1a;
+  border-color: #444;
+  grid-column: 1 / -1;
+  font-size: 12px;
+  padding: 8px;
+}
+
+/* === INFO PANEL === */
+.info-panel {
+  background: #151515;
+  padding: 16px 24px;
+  border-radius: 8px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.info-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #00d4ff;
+}
+
+.info-panel p {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #999;
+}
+
+.shortcuts {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+}
+
+.shortcuts p {
+  margin: 4px 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  :root {
+    --dash-size: 90vw;
+  }
+  
+  .physical-controls {
+    grid-template-columns: 1fr 1fr;
+  }
+}
