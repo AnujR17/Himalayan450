@@ -8,6 +8,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css" />
+    
+    <!-- MediaPipe Hands for gesture recognition -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
   </head>
   <body>
     <div id="app">
@@ -548,10 +553,15 @@
 
           <div class="control-section">
             <div class="control-label">IGNITION</div>
-            <button id="ignition" class="btn-ignition off">
-              <span class="ignition-icon">⚡</span>
-              <span class="ignition-text"></span>
-            </button>
+            <div class="ignition-row">
+              <button id="ignition" class="btn-ignition off">
+                <span class="ignition-icon">⚡</span>
+                <span class="ignition-text"></span>
+              </button>
+              <button id="gestureToggleBtn" class="btn-gesture-small" title="Gesture Control">
+                👋
+              </button>
+            </div>
           </div>
 
           <div class="control-section">
@@ -570,9 +580,43 @@
           <p>1/2 - ECO/PERFORMANCE | M - Display Mode | L - Headlight | H - High Beam</p>
           <p>I/SPACE - Ignition | R - Trip Reset</p>
         </div>
+        <div class="gesture-info">
+          <p><strong>🎯 R:</strong> ☝️ Ignition | ✊ Throttle | 👉 Brake | <strong>L:</strong> 👉 Gear↑ | 🖐️ Gear↓</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gesture Control Preview (compact, bottom-right) -->
+    <div id="gesturePreview" class="gesture-preview-compact hidden">
+      <div class="gesture-header-compact" id="gestureHeader">
+        <span>🎯 Gesture Control <span class="drag-hint">(drag to move)</span></span>
+        <button id="gestureCloseBtn" class="gesture-close-btn">✕</button>
+      </div>
+      <div class="gesture-video-container">
+        <video id="gestureVideo" class="gesture-video-compact" playsinline></video>
+        <canvas id="gestureCanvas" class="gesture-canvas-compact"></canvas>
+        <div class="gesture-status-compact">
+          <div id="gestureDetection" class="detection-status">
+            <span class="detection-icon">✋</span>
+            <span id="detectionText">Show right hand</span>
+          </div>
+          <div id="gestureProgress" class="progress-container hidden">
+            <div class="progress-bar-compact">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <span id="progressText">Hold 2s...</span>
+          </div>
+        </div>
+      </div>
+      <div class="gesture-instructions">
+        <p><strong>RIGHT HAND (Engine):</strong></p>
+        <p>☝️ 1 finger = Ignition (2s) | ✊ Fist = Throttle | 👉 Gun = Brake</p>
+        <p><strong>LEFT HAND (Gears + Signals):</strong></p>
+        <p>👉 Gun = UP | ✋ 4 fingers = DOWN | ☝️👈/👉 Index + Thumb = Signals</p>
       </div>
     </div>
 
     <script src="app.js"></script>
+    <script src="gesture-simple-v2.js"></script>
   </body>
 </html>

@@ -756,6 +756,21 @@ const audioEngine = new AudioEngine();
 const bike = new BikeSim();
 const vehicleState = new VehicleState();
 
+// Expose bike globally for gesture control
+window.bikeSim = bike;
+window.setThrottleFromGesture = (value) => {
+    if (bike.ignition) {
+        bike.setThrottle(value);
+    }
+};
+
+// Listen for gesture throttle events
+window.addEventListener('gestureThrottle', (e) => {
+    if (bike.ignition) {
+        bike.setThrottle(e.detail.throttle);
+    }
+});
+
 // Needle animation state
 let currentNeedleAngle = 0; // Start at 0° (needle pointing LEFT in SVG coordinates)
 let needleVelocity = 0; // For momentum effect

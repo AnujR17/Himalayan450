@@ -914,10 +914,17 @@ button:active {
   font-weight: 700;
 }
 
+/* Ignition row with gesture button */
+.ignition-row {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
 .btn-ignition {
   background: linear-gradient(135deg, #1a4d1a 0%, #0d260d 100%);
   border: 2px solid #2a6b2a;
-  grid-column: 1 / -1;
+  flex: 1;
   padding: 20px;
   font-size: 18px;
   font-weight: 700;
@@ -928,6 +935,37 @@ button:active {
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
+}
+
+.btn-gesture-small {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border: 2px solid #00d4ff;
+  border-radius: 10px;
+  width: 50px;
+  height: auto;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-gesture-small:hover {
+  background: linear-gradient(135deg, #16213e 0%, #0f3460 100%);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+  transform: scale(1.05);
+}
+
+.btn-gesture-small.active {
+  background: linear-gradient(135deg, #00d4ff 0%, #00a8cc 100%);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.7);
+  animation: pulse-gesture 1.5s infinite;
+}
+
+@keyframes pulse-gesture {
+  0%, 100% { box-shadow: 0 0 15px rgba(0, 212, 255, 0.5); }
+  50% { box-shadow: 0 0 25px rgba(0, 212, 255, 0.9); }
 }
 
 .btn-ignition::before {
@@ -1841,5 +1879,230 @@ button:active {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* === GESTURE CONTROL - COMPACT PREVIEW === */
+
+.gesture-info {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #333;
+  font-size: 12px;
+  color: #888;
+}
+
+.gesture-info p {
+  margin: 0;
+}
+
+/* Compact Gesture Preview Panel */
+.gesture-preview-compact {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 420px;
+  background: #111;
+  border: 2px solid #333;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1000;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  font-family: 'Chakra Petch', sans-serif;
+  resize: both;
+  min-width: 320px;
+  min-height: 280px;
+}
+
+.gesture-preview-compact.hidden {
+  display: none;
+}
+
+.gesture-header-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--re-cyan);
+  cursor: grab;
+  user-select: none;
+}
+
+.gesture-header-compact:active {
+  cursor: grabbing;
+}
+
+.gesture-header-compact .drag-hint {
+  font-size: 10px;
+  color: #666;
+  margin-left: 8px;
+}
+
+.gesture-close-btn {
+  background: transparent;
+  border: none;
+  color: #888;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.gesture-close-btn:hover {
+  background: #333;
+  color: #fff;
+}
+
+.gesture-video-container {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: #000;
+}
+
+.gesture-video-compact,
+.gesture-canvas-compact {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gesture-video-compact {
+  transform: scaleX(-1);
+}
+
+.gesture-status-compact {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+}
+
+.detection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #888;
+}
+
+.detection-status.detected {
+  color: #ff8800;
+}
+
+.detection-status.gesture-ready {
+  color: #00ff88;
+}
+
+.detection-status.throttle-active {
+  color: #ff4400;
+  animation: throttle-pulse 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes throttle-pulse {
+  from { color: #ff4400; }
+  to { color: #ff8800; }
+}
+
+.detection-status.brake-active {
+  color: #ff0000;
+  animation: brake-pulse 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes brake-pulse {
+  from { color: #ff0000; background: rgba(255,0,0,0.2); }
+  to { color: #ff4444; background: rgba(255,0,0,0.1); }
+}
+
+.detection-status.gear-active {
+  color: #00aaff;
+  animation: gear-pulse 0.3s ease-in-out;
+}
+
+@keyframes gear-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); color: #00ff88; }
+  100% { transform: scale(1); }
+}
+
+.detection-status.signal-active {
+  color: #ffaa00;
+  animation: signal-blink 0.5s ease-in-out infinite;
+}
+
+@keyframes signal-blink {
+  0%, 100% { background: rgba(255,170,0,0.3); }
+  50% { background: rgba(255,170,0,0.1); }
+}
+
+.detection-icon {
+  font-size: 18px;
+}
+
+.progress-container {
+  margin-top: 8px;
+}
+
+.progress-container.hidden {
+  display: none;
+}
+
+.progress-bar-compact {
+  height: 6px;
+  background: #333;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff8800, #00ff88);
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+
+#progressText {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  margin-top: 4px;
+  text-align: center;
+}
+
+.gesture-instructions {
+  padding: 10px 14px;
+  background: #0a0a0a;
+  border-top: 1px solid #222;
+  font-size: 11px;
+  color: #666;
+}
+
+.gesture-instructions p {
+  margin: 0;
+}
+
+.gesture-instructions strong {
+  color: #ff8800;
+}
+
+/* Gesture confirmed animation */
+@keyframes gestureConfirmed {
+  0% { border-color: #333; }
+  50% { border-color: #00ff88; box-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
+  100% { border-color: #333; }
+}
+
+.gesture-preview-compact.confirmed {
+  animation: gestureConfirmed 0.5s ease;
 }
 
